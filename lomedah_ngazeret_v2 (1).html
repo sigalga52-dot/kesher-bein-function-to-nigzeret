@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>בלשי הנגזרת 🕵️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+:root {
+  --bg:#12100e; --surface:#1c1a17; --card:#242018; --border:#3d3520;
+  --amber:#d97706; --amber2:#fbbf24; --teal:#0d9488; --teal2:#5eead4;
+  --red:#dc2626; --green:#16a34a; --green2:#4ade80;
+  --text:#f5f0e8; --muted:#a89880;
+  --ga:rgba(217,119,6,.35); --gt:rgba(13,148,136,.3);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Heebo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;direction:rtl;overflow-x:hidden;
+  background-image: radial-gradient(ellipse at 20% 50%, rgba(217,119,6,.06) 0%, transparent 60%),
+                    radial-gradient(ellipse at 80% 20%, rgba(13,148,136,.05) 0%, transparent 50%);}
+.app{max-width:720px;margin:0 auto;padding:16px;}
+
+/* ── SCREENS ── */
+.screen{display:none;}
+.screen.active{display:block;animation:fadeIn .45s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CARD ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:14px;
+  box-shadow:0 4px 24px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.04);}
+
+/* ── DETECTIVE HEADER ── */
+.det-banner{
+  background: linear-gradient(135deg,#1a1500 0%,#2d2000 40%,#1a2a20 100%);
+  border:2px solid var(--amber);
+  border-radius:20px;
+  padding:20px 22px 16px;
+  margin-bottom:18px;
+  position:relative;
+  overflow:hidden;
+  box-shadow: 0 0 30px rgba(217,119,6,.25), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.det-banner::before{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background: repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(255,255,255,.01) 20px,rgba(255,255,255,.01) 21px);
+  pointer-events:none;
+}
+.det-banner::after{
+  content:'🔍';font-size:5rem;position:absolute;left:-10px;top:50%;transform:translateY(-50%);opacity:.07;
+  pointer-events:none;
+}
+.det-title{font-size:1.45rem;font-weight:900;color:var(--amber2);text-shadow:0 0 20px rgba(251,191,36,.4);position:relative;z-index:1;}
+.det-sub{font-size:.8rem;color:var(--muted);margin-top:4px;position:relative;z-index:1;}
+.badge-row{display:flex;align-items:center;gap:10px;margin-top:10px;position:relative;z-index:1;}
+.case-badge{background:linear-gradient(135deg,var(--amber),#92400e);color:#fff;padding:4px 12px;border-radius:99px;font-size:.75rem;font-weight:800;letter-spacing:.5px;}
+.rank-badge{background:rgba(13,148,136,.2);border:1px solid var(--teal);color:var(--teal2);padding:4px 12px;border-radius:99px;font-size:.75rem;font-weight:700;}
+
+/* ── PROGRESS ── */
+.prog-wrap{margin-bottom:16px;}
+.prog-meta{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:7px;align-items:center;}
+.prog-bar{background:var(--surface);border-radius:99px;height:10px;overflow:hidden;border:1px solid var(--border);}
+.prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--amber),var(--teal));transition:width .7s cubic-bezier(.4,0,.2,1);box-shadow:0 0 8px rgba(217,119,6,.5);}
+.score-badge{background:linear-gradient(135deg,var(--amber),#92400e);border-radius:99px;padding:5px 14px;font-weight:800;font-size:.85rem;display:inline-flex;align-items:center;gap:5px;box-shadow:0 0 12px rgba(217,119,6,.4);}
+
+/* ── INPUTS ── */
+.lbl{display:block;font-weight:700;margin-bottom:8px;color:var(--amber2);font-size:.92rem;}
+input[type=text]{width:100%;background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:13px 15px;color:var(--text);font-family:'Heebo',sans-serif;font-size:1rem;direction:rtl;transition:border-color .3s;}
+input[type=text]:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px var(--ga);}
+input[type=text]::placeholder{color:var(--muted);}
+.gender-row{display:flex;gap:10px;}
+.gbtn{flex:1;padding:13px;border-radius:13px;border:2px solid var(--border);background:var(--surface);color:var(--text);font-family:'Heebo',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .3s;text-align:center;}
+.gbtn:hover{border-color:var(--amber2);}
+.gbtn.sel{border-color:var(--amber);background:linear-gradient(135deg,rgba(217,119,6,.25),rgba(13,148,136,.15));box-shadow:0 0 18px var(--ga);}
+
+/* ── BUTTONS ── */
+.btn-p{width:100%;padding:15px;border-radius:13px;border:none;
+  background:linear-gradient(135deg,var(--amber),#78350f);
+  color:#fff;font-family:'Heebo',sans-serif;font-size:1rem;font-weight:800;cursor:pointer;transition:all .3s;
+  box-shadow:0 4px 15px var(--ga);letter-spacing:.3px;}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 25px var(--ga);}
+.btn-p:active{transform:translateY(0);}
+.btn-s{width:100%;padding:13px;border-radius:13px;border:2px solid var(--border);background:transparent;color:var(--text);font-family:'Heebo',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .3s;margin-top:10px;}
+.btn-s:hover{border-color:var(--teal);color:var(--teal2);}
+
+/* ── OPTION BTNS ── */
+.opts{display:flex;flex-direction:column;gap:11px;margin:14px 0;}
+.obtn{padding:15px 18px;border-radius:13px;border:2px solid var(--border);background:var(--surface);color:var(--text);
+  font-family:'Heebo',sans-serif;font-size:.93rem;font-weight:500;cursor:pointer;transition:all .3s;text-align:right;direction:rtl;line-height:1.5;}
+.obtn:hover:not(:disabled){border-color:var(--teal);background:rgba(13,148,136,.1);transform:translateX(-3px);}
+.obtn.ok{border-color:var(--green);background:rgba(22,163,74,.2);color:var(--green2);}
+.obtn.bad{border-color:var(--red);background:rgba(220,38,38,.15);color:#fca5a5;}
+.obtn:disabled{cursor:not-allowed;}
+
+/* ── FEEDBACK ── */
+.fb{border-radius:15px;padding:15px 18px;margin-top:14px;font-size:.88rem;line-height:1.8;animation:slideUp .4s ease;}
+@keyframes slideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fb-ok{background:rgba(22,163,74,.12);border:1px solid var(--green);}
+.fb-bad{background:rgba(220,38,38,.1);border:1px solid var(--red);}
+.fb-title{font-weight:800;font-size:1rem;margin-bottom:7px;}
+.fb-ok .fb-title{color:var(--green2);}
+.fb-bad .fb-title{color:#fca5a5;}
+.extra-badge{display:inline-block;background:linear-gradient(135deg,var(--teal),#065f46);color:#fff;padding:3px 13px;border-radius:99px;font-size:.78rem;font-weight:700;margin-bottom:10px;animation:gbadge 2s ease-in-out infinite;}
+@keyframes gbadge{0%,100%{box-shadow:0 0 8px rgba(13,148,136,.5)}50%{box-shadow:0 0 18px rgba(13,148,136,.8)}}
+
+/* ── CANVAS ── */
+canvas{border-radius:12px;border:1px solid var(--border);background:#0d0d0a;display:block;margin:0 auto;}
+
+/* ── SIGN TABLE ── */
+.tbl-wrap{overflow-x:auto;margin:14px 0;-webkit-overflow-scrolling:touch;}
+table.sign-tbl{border-collapse:collapse;min-width:100%;direction:ltr;}
+table.sign-tbl td{border:1px solid var(--border);padding:0;text-align:center;font-size:.9rem;min-width:50px;}
+table.sign-tbl td{background:var(--card);height:50px;position:relative;}
+table.sign-tbl td.row-lbl{background:var(--surface);font-weight:700;color:var(--amber2);padding:0 10px;text-align:center;direction:rtl;white-space:nowrap;min-width:60px;}
+.cell-btn{width:100%;height:100%;border:none;background:transparent;color:var(--text);font-size:1.1rem;cursor:pointer;font-family:'Heebo',sans-serif;font-weight:700;transition:all .2s;padding:4px;}
+.cell-btn:hover:not(:disabled){background:rgba(217,119,6,.15);}
+.cell-btn.c-pos{color:var(--green2);background:rgba(22,163,74,.15);}
+.cell-btn.c-neg{color:#fca5a5;background:rgba(220,38,38,.13);}
+.cell-btn.c-zero{color:var(--amber2);background:rgba(217,119,6,.13);}
+.cell-btn.c-up{color:var(--teal2);background:rgba(13,148,136,.13);font-size:1.3rem;}
+.cell-btn.c-dn{color:#c084fc;background:rgba(168,85,247,.13);font-size:1.3rem;}
+.cell-btn.c-max{color:var(--amber2);background:rgba(217,119,6,.13);font-size:.72rem;font-weight:900;}
+.cell-btn.c-min{color:var(--teal2);background:rgba(13,148,136,.13);font-size:.72rem;font-weight:900;}
+.cell-btn.c-right{border:2px solid var(--green);background:rgba(22,163,74,.2);color:var(--green2);}
+.cell-btn.c-wrong{border:2px solid var(--red);background:rgba(220,38,38,.15);color:#fca5a5;}
+.cell-btn:disabled{cursor:default;}
+.cell-btn.pal-active{border:2px solid var(--amber2)!important;box-shadow:0 0 0 3px var(--ga);}
+.c-given{font-weight:700;font-size:.95rem;}
+.x-domain{font-size:.72rem;color:var(--muted);direction:ltr;white-space:nowrap;padding:2px 4px;line-height:1.4;}
+.x-point{font-size:.92rem;font-weight:700;color:var(--amber2);direction:ltr;}
+td.domain-cell{background:rgba(13,148,136,.04);}
+
+/* ── PALETTE ── */
+.pkey{padding:8px 14px;border-radius:10px;border:2px solid var(--border);background:var(--surface);color:var(--text);font-family:'Heebo',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;min-width:38px;}
+.pkey:hover{border-color:var(--amber);background:rgba(217,119,6,.15);}
+
+/* ── CELL ? INDICATOR ── */
+.cell-q{display:inline-block;animation:pulse-q 1.8s ease-in-out infinite;font-weight:800;}
+@keyframes pulse-q{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.25);color:var(--amber2);}}
+/* ── FIXED BOTTOM PALETTE ── */
+#palToolbar{
+  position:fixed;bottom:0;left:0;right:0;z-index:500;
+  background:linear-gradient(135deg,#1a1500,#1a2a20);
+  border-top:2px solid var(--amber);
+  padding:10px 16px 14px;
+  box-shadow:0 -4px 24px rgba(0,0,0,.7);
+  display:none;
+  flex-direction:column;
+  gap:8px;
+  animation:slideUpPal .25s ease;
+}
+@keyframes slideUpPal{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+#palToolbar.visible{display:flex;}
+#palToolbar .pal-label{font-size:.75rem;color:var(--muted);font-weight:600;}
+#palToolbar .pal-label strong{color:var(--amber2);}
+#palToolbar .pal-btns{display:flex;gap:8px;flex-wrap:wrap;}
+#palToolbar .pkey{padding:10px 20px;border-radius:11px;border:2px solid var(--border);background:var(--surface);color:var(--text);font-family:'Heebo',sans-serif;font-size:1rem;font-weight:800;cursor:pointer;transition:all .2s;min-width:52px;flex:1;max-width:120px;}
+#palToolbar .pkey:hover{border-color:var(--amber);background:rgba(217,119,6,.15);}
+#palToolbar .pal-close{position:absolute;top:8px;left:14px;background:none;border:none;color:var(--muted);font-size:1.1rem;cursor:pointer;padding:4px;}
+/* push content above toolbar when visible */
+body.pal-open .app{padding-bottom:110px;}
+.btn-next{width:100%;padding:15px;border-radius:13px;border:2px solid var(--teal);
+  background:linear-gradient(135deg,rgba(13,148,136,.3),rgba(13,148,136,.1));
+  color:var(--teal2);font-family:'Heebo',sans-serif;font-size:1rem;font-weight:800;cursor:pointer;transition:all .3s;
+  margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;animation:fadeIn .5s ease;}
+.btn-next:hover{background:linear-gradient(135deg,rgba(13,148,136,.5),rgba(13,148,136,.2));transform:translateY(-2px);box-shadow:0 6px 20px var(--gt);}
+
+/* ── TIP/CLUE BOX ── */
+.clue-box{background:rgba(217,119,6,.08);border:1px solid rgba(217,119,6,.3);border-radius:13px;padding:13px 16px;margin:10px 0;font-size:.85rem;line-height:1.7;position:relative;}
+.clue-box strong{color:var(--amber2);}
+.clue-box::before{content:'🔍';position:absolute;top:10px;left:12px;font-size:1.1rem;opacity:.6;}
+.clue-box{padding-left:42px;}
+
+/* ── STORY BOX ── */
+.story-box{background:linear-gradient(135deg,rgba(30,20,5,.8),rgba(5,20,15,.8));border:1px solid var(--amber);border-radius:16px;padding:18px 20px;margin-bottom:16px;text-align:center;position:relative;overflow:hidden;}
+.story-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--amber2),transparent);}
+.story-emoji{font-size:3.5rem;display:block;margin-bottom:10px;filter:drop-shadow(0 0 12px rgba(217,119,6,.5));}
+.story-title{font-size:1.2rem;font-weight:900;color:var(--amber2);margin-bottom:8px;}
+.story-text{font-size:.88rem;line-height:1.8;color:var(--muted);}
+.story-text strong{color:var(--text);}
+
+/* ── DETECTIVE SCENE SVG ── */
+.det-scene{width:100%;max-width:320px;margin:0 auto 16px;display:block;}
+
+/* ── MISSION CARD ── */
+.mission-card{background:linear-gradient(135deg,rgba(20,15,5,.9),rgba(5,15,20,.9));border:2px dashed var(--amber);border-radius:16px;padding:16px 20px;margin-bottom:16px;position:relative;}
+.mission-card::before{content:'📋 משימה';position:absolute;top:-11px;right:16px;background:var(--card);padding:0 8px;font-size:.75rem;font-weight:800;color:var(--amber2);}
+
+/* ── INTRO LIST ── */
+.ilist .irow{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.ilist .irow:last-child{border:none;}
+.ilist .ico{font-size:1.5rem;flex-shrink:0;}
+.ilist p{font-size:.86rem;line-height:1.6;color:var(--muted);}
+.ilist strong{color:var(--text);display:block;margin-bottom:2px;}
+
+/* ── CLUE COUNTER ── */
+.clue-counter{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;}
+.clue-dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:var(--muted);transition:all .4s;}
+.clue-dot.solved{background:linear-gradient(135deg,var(--amber),#92400e);border-color:var(--amber2);color:#fff;box-shadow:0 0 8px var(--ga);}
+
+/* ── SUCCESS ── */
+.suc{text-align:center;padding:30px 16px;}
+.suc-ico{font-size:5rem;margin-bottom:16px;animation:bounce .8s ease;filter:drop-shadow(0 0 20px rgba(217,119,6,.6));}
+@keyframes bounce{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.suc-title{font-size:1.7rem;font-weight:900;color:var(--amber2);text-shadow:0 0 25px rgba(251,191,36,.5);margin-bottom:10px;}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0;}
+.sbox{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:15px;}
+.snum{font-size:1.9rem;font-weight:900;color:var(--amber2);}
+.slbl{font-size:.78rem;color:var(--muted);margin-top:3px;}
+
+/* ── STARS ── */
+.stars{position:fixed;pointer-events:none;top:0;left:0;width:100%;height:100%;z-index:1000;}
+.star{position:absolute;border-radius:50%;animation:fall 2s ease forwards;}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(360deg);opacity:0}}
+
+/* ── CHECK BTN ── */
+.check-btn{margin-top:14px;}
+
+@media(max-width:480px){.app{padding:10px;}.card{padding:16px;}.det-title{font-size:1.2rem;}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<!-- ══ WELCOME ══ -->
+<div class="screen active" id="sc-welcome">
+
+  <!-- Detective scene illustration (pure CSS/SVG) -->
+  <svg class="det-scene" viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">
+    <!-- night sky background -->
+    <rect width="320" height="140" fill="#0d0b08" rx="16"/>
+    <!-- stars -->
+    <circle cx="20" cy="15" r="1" fill="#fbbf24" opacity=".7"/>
+    <circle cx="55" cy="8" r="1.5" fill="#fbbf24" opacity=".5"/>
+    <circle cx="90" cy="20" r="1" fill="white" opacity=".4"/>
+    <circle cx="130" cy="5" r="1" fill="white" opacity=".6"/>
+    <circle cx="200" cy="12" r="1.5" fill="#fbbf24" opacity=".5"/>
+    <circle cx="250" cy="18" r="1" fill="white" opacity=".4"/>
+    <circle cx="290" cy="8" r="1" fill="#fbbf24" opacity=".6"/>
+    <circle cx="305" cy="25" r="1.5" fill="white" opacity=".3"/>
+    <!-- moon -->
+    <circle cx="280" cy="28" r="18" fill="#1a1500"/>
+    <circle cx="270" cy="22" r="16" fill="#fef3c7" opacity=".15"/>
+    <circle cx="270" cy="22" r="14" fill="#fef3c7" opacity=".1"/>
+    <!-- building / window lights -->
+    <rect x="0" y="60" width="45" height="80" fill="#1a1400" rx="2"/>
+    <rect x="8" y="68" width="10" height="10" fill="#fbbf24" opacity=".6" rx="1"/>
+    <rect x="25" y="68" width="10" height="10" fill="#fbbf24" opacity=".3" rx="1"/>
+    <rect x="8" y="85" width="10" height="10" fill="#fbbf24" opacity=".4" rx="1"/>
+    <rect x="25" y="85" width="10" height="10" fill="#fbbf24" opacity=".7" rx="1"/>
+    <rect x="8" y="102" width="10" height="10" fill="#fbbf24" opacity=".2" rx="1"/>
+    <rect x="275" y="50" width="45" height="90" fill="#1a1400" rx="2"/>
+    <rect x="283" y="58" width="10" height="10" fill="#fbbf24" opacity=".5" rx="1"/>
+    <rect x="300" y="58" width="10" height="10" fill="#fbbf24" opacity=".8" rx="1"/>
+    <rect x="283" y="75" width="10" height="10" fill="#fbbf24" opacity=".3" rx="1"/>
+    <rect x="300" y="75" width="10" height="10" fill="#fbbf24" opacity=".5" rx="1"/>
+    <!-- sidewalk -->
+    <rect x="0" y="118" width="320" height="22" fill="#1c1a15" rx="0"/>
+    <line x1="0" y1="118" x2="320" y2="118" stroke="#3d3520" stroke-width="1"/>
+    <!-- street lamp -->
+    <line x1="160" y1="118" x2="160" y2="55" stroke="#4a4030" stroke-width="3"/>
+    <ellipse cx="160" cy="52" rx="18" ry="6" fill="#2a2010"/>
+    <ellipse cx="160" cy="52" rx="14" ry="4" fill="#fbbf24" opacity=".4"/>
+    <!-- lamp glow -->
+    <ellipse cx="160" cy="65" rx="25" ry="35" fill="#fbbf24" opacity=".04"/>
+    <!-- detective figure -->
+    <!-- body/coat -->
+    <rect x="138" y="80" width="24" height="32" fill="#2a2010" rx="3"/>
+    <!-- coat lapels -->
+    <polygon points="150,80 138,88 142,80" fill="#3d3000" opacity=".8"/>
+    <polygon points="150,80 162,88 158,80" fill="#3d3000" opacity=".8"/>
+    <!-- head -->
+    <circle cx="150" cy="72" r="12" fill="#c9a87c"/>
+    <!-- hat -->
+    <rect x="138" y="58" width="24" height="7" fill="#1a1400" rx="2"/><!-- brim -->
+    <rect x="141" y="46" width="18" height="14" fill="#1a1400" rx="2"/><!-- top -->
+    <!-- hat band -->
+    <rect x="141" y="58" width="18" height="3" fill="#d97706" opacity=".7"/>
+    <!-- eyes -->
+    <circle cx="146" cy="72" r="1.5" fill="#1a0f00"/>
+    <circle cx="154" cy="72" r="1.5" fill="#1a0f00"/>
+    <!-- magnifying glass arm -->
+    <line x1="162" y1="86" x2="180" y2="100" stroke="#4a4030" stroke-width="2.5"/>
+    <!-- magnifying glass -->
+    <circle cx="185" cy="104" r="10" fill="none" stroke="#d97706" stroke-width="2.5"/>
+    <circle cx="185" cy="104" r="8" fill="#0d0b08" opacity=".5"/>
+    <!-- graph inside magnifying glass -->
+    <polyline points="179,108 183,100 187,105 191,98" fill="none" stroke="#5eead4" stroke-width="1.5"/>
+    <!-- coat tail -->
+    <polygon points="138,112 130,130 144,118" fill="#2a2010"/>
+    <polygon points="162,112 170,130 156,118" fill="#2a2010"/>
+    <!-- shoes -->
+    <ellipse cx="143" cy="128" rx="6" ry="3" fill="#1a0f00"/>
+    <ellipse cx="157" cy="128" rx="6" ry="3" fill="#1a0f00"/>
+    <!-- clues on ground -->
+    <text x="60" y="115" font-size="10" fill="#d97706" opacity=".5" font-family="monospace">f′(x)</text>
+    <text x="220" y="112" font-size="9" fill="#5eead4" opacity=".4" font-family="monospace">MAX</text>
+  </svg>
+
+  <div class="story-box">
+    <span class="story-emoji">🕵️</span>
+    <div class="story-title">בלש הנגזרת</div>
+    <div class="story-text">
+      ברחובות עיר המתמטיקה מתרחשות תעלומות.<br>
+      <strong>הפונקציות מסתירות סודות</strong> – היכן הן עולות? היכן יורדות? איפה מסתתרים הקיצונות?<br><br>
+      רק <strong>בלש מיומן</strong> שמכיר את שפת הנגזרות יוכל לפצח את החידות! 🔍
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:1.05rem;font-weight:800;color:var(--amber2);text-align:center;margin-bottom:18px;letter-spacing:.3px;">
+      🕵️ מי אתה, בלש מסתורי?
+    </div>
+    <div style="margin-bottom:18px;">
+      <label class="lbl">השם שלך:</label>
+      <input type="text" id="nameInput" placeholder="הזן שם..."/>
+    </div>
+    <div style="margin-bottom:20px;">
+      <label class="lbl">זהות:</label>
+      <div class="gender-row">
+        <button class="gbtn" id="gm" onclick="pickGender('m')">בלש 🕵️‍♂️</button>
+        <button class="gbtn" id="gf" onclick="pickGender('f')">בלשית 🕵️‍♀️</button>
+      </div>
+    </div>
+    <button class="btn-p" onclick="goStart()">🔍 קח את התיק וצא לדרך!</button>
+  </div>
+</div>
+
+<!-- ══ INTRO / BRIEFING ══ -->
+<div class="screen" id="sc-intro">
+  <div class="det-banner">
+    <div class="det-title">🕵️ תדריך המשימה</div>
+    <div class="det-sub">סוכנות המתמטיקה הסודית</div>
+    <div class="badge-row">
+      <span class="case-badge">תיק #F-DERIV</span>
+      <span class="rank-badge">⭐ בלשים מתחילים</span>
+    </div>
+  </div>
+
+  <div class="mission-card">
+    <p style="font-size:.9rem;line-height:1.8;color:var(--muted);">
+      <span id="briefName" style="color:var(--amber2);font-weight:700;"></span>,
+      הפונקציות מסתתרות בגרפים ומסרבות לגלות את סודותיהן.<br>
+      כדי לפצח את התעלומה יש לשלוט ב<strong style="color:var(--text);">כלי הבלשים</strong>:
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="ilist">
+      <div class="irow">
+        <div class="ico">📊</div>
+        <div><strong>טבלת הסימנים</strong><p>כלי החקירה המרכזי – מסכמת היכן f′(x) חיובית/שלילית/אפס</p></div>
+      </div>
+      <div class="irow">
+        <div class="ico">↗️</div>
+        <div><strong>חיצי עלייה וירידה</strong><p>f′ > 0 ↗ עלייה | f′ < 0 ↘ ירידה | f′ = 0 → קיצון</p></div>
+      </div>
+      <div class="irow">
+        <div class="ico">🏔️</div>
+        <div><strong>נקודות קיצון</strong><p>MAX ו-MIN – בדיוק במקום שבו הנגזרת מתאפסת ומחליפה סימן</p></div>
+      </div>
+      <div class="irow">
+        <div class="ico">🔄</div>
+        <div><strong>גרף ↔ טבלה</strong><p>לקרוא גרף, למלא טבלה, ולהיפך – זה האתגר!</p></div>
+      </div>
+    </div>
+
+    <div class="clue-box" style="margin-top:14px;">
+      <strong>הכלל הזהוב של הבלשים:</strong><br>
+      <span dir="ltr" style="display:inline-block;margin-top:4px;color:var(--teal2);">
+        f′(x) > 0 → f עולה ↗ &nbsp;|&nbsp; f′(x) < 0 → f יורדת ↘ &nbsp;|&nbsp; f′(x) = 0 → קיצון
+      </span>
+    </div>
+    <button class="btn-p" onclick="goQ()" style="margin-top:14px;">🕵️ צאו לחקור את התיק!</button>
+  </div>
+</div>
+
+<!-- ══ QUESTIONS ══ -->
+<div class="screen" id="sc-q">
+  <div class="det-banner" style="padding:14px 20px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;">
+      <div>
+        <div id="hdName" style="font-size:.75rem;color:var(--muted);"></div>
+        <div id="hdTitle" style="font-size:1rem;font-weight:800;color:var(--amber2);">רמז 1</div>
+      </div>
+      <div class="score-badge">🔍 <span id="scoreNum">0</span></div>
+    </div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-meta">
+      <span id="progTxt" style="color:var(--muted);">רמז 1 מתוך 8</span>
+      <div class="clue-counter" id="clueDots"></div>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  </div>
+  <div id="qArea"></div>
+</div>
+
+<!-- ══ SUCCESS ══ -->
+<div class="screen" id="sc-done">
+  <div id="starsEl" class="stars"></div>
+  <div class="suc">
+
+    <!-- Detective success illustration -->
+    <svg width="180" height="140" viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg" style="margin:0 auto 16px;display:block;">
+      <rect width="180" height="140" fill="#0d0b08" rx="16" opacity=".5"/>
+      <!-- trophy -->
+      <rect x="72" y="95" width="36" height="10" fill="#d97706" rx="2"/>
+      <rect x="62" y="105" width="56" height="8" fill="#d97706" rx="2"/>
+      <path d="M70 50 Q70 95 90 95 Q110 95 110 50 Z" fill="#fbbf24" opacity=".9"/>
+      <path d="M70 50 Q55 50 55 70 Q55 90 70 80 Z" fill="#d97706"/>
+      <path d="M110 50 Q125 50 125 70 Q125 90 110 80 Z" fill="#d97706"/>
+      <circle cx="90" cy="55" r="12" fill="#fef3c7" opacity=".3"/>
+      <text x="85" y="61" font-size="14" fill="#92400e">✓</text>
+      <!-- stars around trophy -->
+      <text x="30" y="60" font-size="20" opacity=".8">⭐</text>
+      <text x="130" y="55" font-size="18" opacity=".7">⭐</text>
+      <text x="50" y="35" font-size="14" opacity=".6">✨</text>
+      <text x="115" y="80" font-size="12" opacity=".5">✨</text>
+      <!-- detective hat -->
+      <rect x="60" y="18" width="60" height="16" fill="#1a1400" rx="3"/>
+      <rect x="66" y="6" width="48" height="15" fill="#1a1400" rx="3"/>
+      <rect x="66" y="18" width="48" height="4" fill="#d97706" opacity=".7"/>
+      <text x="76" y="16" font-size="10" fill="#fbbf24" opacity=".8">🕵️</text>
+    </svg>
+
+    <div class="suc-title" id="sucTitle">התיק נפתר!</div>
+    <p id="sucMsg" style="font-size:.9rem;line-height:1.8;color:var(--muted);"></p>
+
+    <div class="stats" id="statsEl"></div>
+
+    <div class="card" style="text-align:right;">
+      <p style="font-size:.9rem;line-height:1.9;font-weight:600;color:var(--amber2);">
+        כל הכבוד, סיימתם את הלומדה בנושא הקשר בין הפונקציה לנגזרת.</p>
+      <p style="font-size:.85rem;color:var(--muted);margin-top:6px;">סיכום כלי הבלשים שרכשתם:</p>
+      <ul style="margin-top:10px;padding-right:18px;color:var(--muted);font-size:.88rem;line-height:2.2;">
+        <li>f′(x) > 0 ← הפונקציה <span style="color:var(--green2)">עולה ↗</span></li>
+        <li>f′(x) < 0 ← הפונקציה <span style="color:#fca5a5">יורדת ↘</span></li>
+        <li>f′(x) = 0 ← <span style="color:var(--amber2)">נקודת קיצון (MAX / MIN)</span></li>
+        <li>מ-עלייה לירידה = <span style="color:var(--amber2)">MAX</span> &nbsp;|&nbsp; מ-ירידה לעלייה = <span style="color:var(--teal2)">MIN</span></li>
+      </ul>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <button class="btn-p" onclick="restartAll()" style="flex:1;">🔄 תיק חדש</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<!-- ══ FIXED BOTTOM PALETTE TOOLBAR ══ -->
+<div id="palToolbar">
+  <button class="pal-close" onclick="closePalToolbar()">✕</button>
+  <div class="pal-label" id="palLabel">בחרו ערך:</div>
+  <div class="pal-btns" id="palBtns"></div>
+</div>
+
+<script>
+// ═══════════════════════════ STATE ═══════════════════════════
+let NAME='', GEN=''; // 'f' | 'm'
+let score=0, qDone=0, totAns=0, totOk=0;
+let curQIdx=0, isExtra=false;
+
+function g(m,f){return GEN==='f'?f:m;}
+function greet(sfx){return NAME+(sfx||'');}
+
+// ═══════════════════════════ SETUP ═══════════════════════════
+function pickGender(v){GEN=v;document.getElementById('gm').classList.toggle('sel',v==='m');document.getElementById('gf').classList.toggle('sel',v==='f');}
+function goStart(){
+  const n=document.getElementById('nameInput').value.trim();
+  if(!n){alert('נא להזין שם 😊');return;}
+  if(!GEN){alert('נא לבחור 😊');return;}
+  NAME=n;
+  document.getElementById('briefName').textContent=NAME;
+  showScreen('sc-intro');
+}
+function goQ(){
+  curQIdx=0;score=0;qDone=0;totAns=0;totOk=0;isExtra=false;
+  document.getElementById('hdName').textContent='🕵️ '+NAME;
+  document.getElementById('scoreNum').textContent='0';
+  buildClueDots();
+  showScreen('sc-q');loadQ(0,null);
+}
+function buildClueDots(){
+  const c=document.getElementById('clueDots');
+  c.innerHTML='';
+  QS.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='clue-dot';d.id='clue_'+i;d.textContent=i+1;c.appendChild(d);
+  });
+}
+function markClueSolved(i){
+  const d=document.getElementById('clue_'+i);
+  if(d) d.classList.add('solved');
+}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+
+// ═══════════════════════════ QUESTION DATA ═══════════════════
+/*
+  Each Q:
+    id, title (intro text), canvasData, questionText,
+    type: 'read_table' | 'fill_table' | 'mc'
+    For 'fill_table': tableSpec (x vals, correct row for f', correct row for f), fillRows (which rows student fills)
+    For 'read_table': tableSpec + options + correct + explanation
+    For 'mc': options + correct + explanation
+*/
+
+const QS = [
+
+// ── Q0: Read graph → identify rise/fall in sub-intervals ────
+{
+  id:'q0', type:'mc',
+  canvasData:{type:'wave_simple', marks:{max:1, min:-1}},
+  intro:'הסתכלו היטב בגרף הפונקציה f(x) למטה. לפונקציה יש מינימום ב-x = −1 ומקסימום ב-x = 1.',
+  qText:'בתחום <span dir="ltr">−3 < x < −1</span>, הפונקציה f(x) היא:',
+  opts:[
+    'עולה – ולכן f′(x) > 0',
+    'יורדת – ולכן f′(x) < 0',
+    'קבועה – ולכן f′(x) = 0',
+    'גם עולה וגם יורדת'
+  ],
+  correct:1,
+  explanation:'בגרף רואים שמ-x = −3 עד x = −1 הפונקציה יורדת (מגיעה למינימום ב-x = −1). פונקציה יורדת ↔ נגזרת שלילית (f′(x) < 0).',
+  ansText:'התשובה הנכונה: יורדת – ולכן f′(x) < 0',
+  topic:'read'
+},
+
+// ── Q1: Fill full sign table with algebraic domain headers ──
+{
+  id:'q1', type:'fill_table_v2',
+  canvasData:{type:'wave_simple', marks:{max:1, min:-1}},
+  intro:'אותו גרף – עכשיו נמלא טבלת סימנים מלאה.',
+  qText:'לחצו על כל תא "?" ובחרו את הערך הנכון:',
+  // v2 table: columns are alternating [domain, point, domain, point, domain]
+  // cols: domain(x<-1), point(x=-1), domain(-1<x<1), point(x=1), domain(x>1)
+  cols:[
+    {type:'domain', label:'x < −1'},
+    {type:'point',  label:'x = −1'},
+    {type:'domain', label:'−1 < x < 1'},
+    {type:'point',  label:'x = 1'},
+    {type:'domain', label:'x > 1'},
+  ],
+  derivRow:['−','0','+','0','−'],
+  funcRow: ['↘','MIN','↗','MAX','↘'],
+  fillDeriv:[0,1,2,3,4],
+  fillFunc: [0,1,2,3,4],
+  topic:'fill'
+},
+
+// ── Q2: Fill table from given description (no canvas) ────────
+{
+  id:'q2', type:'fill_table_v2',
+  canvasData:null,
+  intro:'טבלה לפי הנתון: f′(x) > 0 לפני x = −1, f′(−1) = 0, f′(x) < 0 אחרי x = −1 ולפני x = 1, f′(1) = 0, f′(x) > 0 אחרי x = 1.',
+  qText:'מלאו את טבלת הסימנים לפי הנתונים:',
+  cols:[
+    {type:'domain', label:'x < −1'},
+    {type:'point',  label:'x = −1'},
+    {type:'domain', label:'−1 < x < 1'},
+    {type:'point',  label:'x = 1'},
+    {type:'domain', label:'x > 1'},
+  ],
+  derivRow:['+','0','−','0','+'],
+  funcRow: ['↗','MAX','↘','MIN','↗'],
+  fillDeriv:[0,1,2,3,4],
+  fillFunc: [0,1,2,3,4],
+  topic:'fill'
+},
+
+
+// ── Q3 (was Q4): fill table for given parabola ───────────── fill table for given parabola ───────────────────────
+{
+  id:'q3', type:'fill_table_v2',
+  canvasData:{type:'upward_p', vertex:0},
+  intro:'גרף f(x) = x² – פרבולה כלפי מעלה, מינימום ב-x = 0 – מלאו את הטבלה:',
+  qText:'מלאו את טבלת הסימנים לפי הגרף:',
+  cols:[
+    {type:'domain', label:'x < 0'},
+    {type:'point',  label:'x = 0'},
+    {type:'domain', label:'x > 0'},
+  ],
+  derivRow:['−','0','+'],
+  funcRow: ['↘','MIN','↗'],
+  fillDeriv:[0,1,2],
+  fillFunc: [0,1,2],
+  topic:'fill'
+},
+
+// ── Q5: Fill table – מתיאור מילולי ──────────────────────────
+{
+  id:'q4', type:'fill_table_v2',
+  canvasData:null,
+  intro:'נתון מילולי: הנגזרת f′(x) שלילית לפני x = 2, שווה לאפס ב-x = 2, וחיובית אחרי x = 2.',
+  qText:'לפי הנתון, מלאו את טבלת הסימנים:',
+  cols:[
+    {type:'domain', label:'x < 2'},
+    {type:'point',  label:'x = 2'},
+    {type:'domain', label:'x > 2'},
+  ],
+  derivRow:['−','0','+'],
+  funcRow: ['↘','MIN','↗'],
+  fillDeriv:[0,1,2],
+  fillFunc: [0,1,2],
+  topic:'fill'
+},
+
+// ── Q6: Fill table for wave (2 extrema) ─────────────────────
+{
+  id:'q5', type:'fill_table_v2',
+  canvasData:{type:'wave2', extrema:[-2,3]},
+  intro:'גרף f(x) עם שתי נקודות קיצון: מינימום ב-x = −2, מקסימום ב-x = 3.',
+  qText:'מלאו את כל טבלת הסימנים:',
+  cols:[
+    {type:'domain', label:'x < −2'},
+    {type:'point',  label:'x = −2'},
+    {type:'domain', label:'−2 < x < 3'},
+    {type:'point',  label:'x = 3'},
+    {type:'domain', label:'x > 3'},
+  ],
+  derivRow:['−','0','+','0','−'],
+  funcRow: ['↘','MIN','↗','MAX','↘'],
+  fillDeriv:[0,1,2,3,4],
+  fillFunc: [0,1,2,3,4],
+  topic:'fill'
+},
+
+// ── Q7: שאלת סיכום – קריאת גרף הנגזרת ──────────────────────
+{
+  id:'q6', type:'fill_table_v2',
+  canvasData:{type:'deriv_linear', zeroCross:[-1]},
+  intro:'<div style="background:rgba(217,119,6,.18);border:2px solid var(--amber);border-radius:10px;padding:10px 14px;margin-bottom:4px;"><span style="font-size:1.1rem;">📉</span> <strong style="color:var(--amber2);font-size:.95rem;">הגרף שלפניכם הוא גרף הנגזרת f′(x)</strong> – לא הפונקציה עצמה!</div>הנגזרת f′(x) היא ישר עולה החוצה את ציר x ב-x = −1. מקום שבו הגרף <strong>מעל</strong> ציר x: f′ חיובי. <strong>מתחת</strong> לציר x: f′ שלילי.',
+  qText:'לפי גרף הנגזרת – מלאו את טבלת הסימנים של f′(x) ושל f(x):',
+  cols:[
+    {type:'domain', label:'x < −1'},
+    {type:'point',  label:'x = −1'},
+    {type:'domain', label:'x > −1'},
+  ],
+  derivRow:['−','0','+'],
+  funcRow: ['↘','MIN','↗'],
+  fillDeriv:[0,1,2],
+  fillFunc: [0,1,2],
+  topic:'fill'
+}
+];
+
+// Extra questions per topic
+const EXTRA={
+  read:[
+    {type:'mc',qText:'f(x) יורדת בתחום x > 4. מה סימן f′(x) שם?',opts:['חיובי','שלילי','אפס','משתנה'],correct:1,explanation:'פונקציה יורדת ↔ נגזרת שלילית.',ansText:'שלילי',topic:'read'},
+    {type:'mc',qText:'f′(x) > 0 לכל x ∈ (2, 7). מה f(x) עושה שם?',opts:['יורדת','עולה','קבועה','יש מינימום'],correct:1,explanation:'נגזרת חיובית = פונקציה עולה.',ansText:'עולה',topic:'read'}
+  ],
+  fill:[
+    {type:'mc',qText:'f′(x) עוברת מ-שלילי ל-חיובי ב-x = 3. הנקודה x = 3 היא:',opts:['מקסימום','מינימום','נקודת אינפלקציה','אין קיצון'],correct:1,explanation:'מ-שלילי לחיובי: f קודם יורדת ואחר כך עולה = מינימום!',ansText:'מינימום',topic:'fill'},
+    {type:'mc',qText:'f′(x) עוברת מ-חיובי ל-שלילי ב-x = 5. הנקודה x = 5 היא:',opts:['מינימום','מקסימום','נקודת אינפלקציה','אין קיצון'],correct:1,explanation:'מ-חיובי לשלילי: f קודם עולה ואחר כך יורדת = מקסימום!',ansText:'מקסימום',topic:'fill'}
+  ],
+  read_table:[
+    {type:'mc',qText:'בטבלת סימנים: לפני x = 2 יש חץ ↗, ב-x = 2 כתוב MAX, אחריו ↘. f′(2) שווה:',opts:['מספר חיובי','מספר שלילי','0','לא קיים'],correct:2,explanation:'בנקודת MAX הנגזרת = 0.',ansText:'0',topic:'read_table'}
+  ],
+  summary:[
+    {type:'mc',qText:'בטבלה: f′ > 0 ב-(1,4) ו-f′ < 0 ב-(4,8). מה ב-x = 4?',opts:['מינימום','מקסימום','נקודת אינפלקציה','קבועה'],correct:1,explanation:'f′ מ-חיובי ל-שלילי = מקסימום.',ansText:'מקסימום',topic:'summary'}
+  ]
+};
+
+// ═══════════════════════════ RENDER ══════════════════════════
+const Q_CONTEXT = [
+  {emoji:'🔍', scene:'רמז ראשון התגלה בזירת הפשע...'},
+  {emoji:'📊', scene:'טבלת החשודים מחכה למילוי...'},
+  {emoji:'🗂️', scene:'קובץ החקירה נפתח. הנתונים ממתינים...'},
+  {emoji:'🔭', scene:'זכוכית המגדלת חושפת תמונה הפוכה...'},
+  {emoji:'💼', scene:'תיק הראיות מכיל שאלה מסובכת...'},
+  {emoji:'🗺️', scene:'מפת החשודים מציגה שני קיצונות...'},
+  {emoji:'🏆', scene:'הרמז האחרון! אנחנו קרובים לפתרון!'},
+];
+
+function loadQ(idx, extra){
+  const tot=QS.length;
+  const pct=Math.round(qDone/tot*100);
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('progTxt').textContent=`רמז ${Math.min(qDone+1,tot)} מתוך ${tot}`;
+  isExtra=!!extra;
+  document.getElementById('hdTitle').textContent=isExtra?'🔄 רמז נוסף':'רמז '+(qDone+1)+' מתוך '+tot;
+
+  const q=extra||QS[idx];
+  const ctx=Q_CONTEXT[Math.min(idx||0, Q_CONTEXT.length-1)];
+
+  let html='';
+  if(isExtra){
+    html+=`<div class="extra-badge">🔄 רמז משלים – תרגול נוסף!</div>`;
+  } else if(ctx){
+    html+=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+      <span style="font-size:2rem;filter:drop-shadow(0 0 8px rgba(217,119,6,.5))">${ctx.emoji}</span>
+      <span style="font-size:.82rem;color:var(--muted);font-style:italic;">${ctx.scene}</span>
+    </div>`;
+  }
+
+  if(q.intro){
+    html+=`<div class="clue-box">${q.intro}</div>`;
+  }
+
+  html+=`<div class="card">`;
+  html+=`<div style="font-size:.75rem;color:var(--muted);margin-bottom:6px;">${isExtra?'רמז נוסף':'רמז '+(qDone+1)}</div>`;
+  html+=`<div style="font-size:.97rem;font-weight:600;line-height:1.7;margin-bottom:8px;">${q.qText}</div>`;
+
+  if(q.canvasData){
+    html+=`<div style="text-align:center;margin:12px 0;"><canvas id="qCanvas" width="300" height="190" style="max-width:100%;"></canvas></div>`;
+  }
+
+  if(q.type==='fill_table_v2'){
+    html+=renderTableV2(q);
+    html+=`<button class="btn-p check-btn" id="checkBtn" onclick="checkTableV2()" style="margin-top:14px;">🔍 בדוק את הרמז</button>`;
+  } else if(q.type==='fill_table'){
+    html+=renderTableClassic(q.tableSpec, true, q);
+    html+=`<button class="btn-p check-btn" id="checkBtn" onclick="checkTableClassic()" style="margin-top:14px;">🔍 בדוק את הרמז</button>`;
+  } else if(q.type==='read_table'){
+    html+=renderTableClassic(q.tableSpec, false, null);
+    html+=buildMCOpts(q);
+  } else {
+    html+=buildMCOpts(q);
+  }
+
+  html+=`<div id="fbArea"></div></div>`;
+  document.getElementById('qArea').innerHTML=html;
+  if(q.canvasData) setTimeout(()=>drawQCanvas('qCanvas',q.canvasData),60);
+}
+
+function buildMCOpts(q){
+  let h=`<div class="opts" id="optArea">`;
+  (q.opts||[]).forEach((o,i)=>{
+    h+=`<button class="obtn" id="ob${i}" onclick="pickMC(${i},${q.correct},'${esc(q.explanation)}','${esc(q.ansText)}','${q.topic}')">${o}</button>`;
+  });
+  return h+`</div>`;
+}
+
+function esc(s){return s?s.replace(/'/g,"\\'").replace(/"/g,'&quot;'):''}
+
+// ─── V2 TABLE (algebraic domain headers) ────────────────────
+function renderTableV2(q){
+  const cols=q.cols||[], dRow=q.derivRow||[], fRow=q.funcRow||[];
+  let h=`<div class="tbl-wrap"><table class="sign-tbl"><tbody>`;
+
+  // x row with domain labels
+  h+=`<tr><td class="row-lbl">x</td>`;
+  cols.forEach(c=>{
+    if(c.type==='point'){
+      h+=`<td style="min-width:54px;background:rgba(124,58,237,.1);"><span class="x-point">${c.label}</span></td>`;
+    } else {
+      h+=`<td class="domain-cell" style="min-width:72px;"><span class="x-domain">${c.label}</span></td>`;
+    }
+  });
+  h+=`</tr>`;
+
+  // f'(x) row
+  h+=`<tr><td class="row-lbl" dir="ltr">f′(x)</td>`;
+  dRow.forEach((v,i)=>{
+    const editable=q.fillDeriv&&q.fillDeriv.includes(i);
+    // all deriv cells offer +, −, 0
+    const palType='deriv_zero';
+    if(editable){
+      h+=`<td style="position:relative;"><button class="cell-btn" id="dc_${i}" data-val="" onclick="openPalette('dc_${i}','${palType}')" title="לחצו לבחירה"><span class="cell-q">?</span></button></td>`;
+    } else {
+      h+=`<td class="c-given">${formatSignVal(v)}</td>`;
+    }
+  });
+  h+=`</tr>`;
+
+  // f(x) row
+  h+=`<tr><td class="row-lbl" dir="ltr">f(x)</td>`;
+  fRow.forEach((v,i)=>{
+    const editable=q.fillFunc&&q.fillFunc.includes(i);
+    const isPoint=cols[i]&&cols[i].type==='point';
+    const palType=isPoint?'func_extreme':'func_arrow';
+    if(editable){
+      h+=`<td style="position:relative;"><button class="cell-btn" id="fc_${i}" data-val="" onclick="openPalette('fc_${i}','${palType}')" title="לחצו לבחירה"><span class="cell-q">?</span></button></td>`;
+    } else {
+      h+=`<td class="c-given">${formatSignVal(v)}</td>`;
+    }
+  });
+  h+=`</tr></tbody></table></div>`;
+  // Add legend hint
+  h+=`<div style="font-size:.72rem;color:var(--muted);margin-top:6px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;">
+    <span style="animation:pulse-q 1.8s ease-in-out infinite;display:inline-block;color:var(--amber2);font-weight:800;">?</span>
+    <span>לחצו על תא כדי לבחור ערך</span>
+    <span>↓</span>
+  </div>`;
+  return h;
+}
+
+// ─── CLASSIC TABLE (for read_table display) ──────────────────
+function renderTableClassic(spec, editable, q){
+  let xCells=[];
+  if(spec.xEdge) xCells.push('<span dir="ltr">−∞</span>');
+  (spec.xVals||[]).forEach(v=>xCells.push(`<span dir="ltr">${v}</span>`));
+  if(spec.xEdge) xCells.push('<span dir="ltr">+∞</span>');
+
+  const dRow=spec.derivRow||[], fRow=spec.funcRow||[];
+  let h=`<div class="tbl-wrap"><table class="sign-tbl"><tbody>`;
+  h+=`<tr><td class="row-lbl">x</td>`;
+  xCells.forEach(c=>{ h+=`<td>${c}</td>`; });
+  h+=`</tr>`;
+
+  h+=`<tr><td class="row-lbl" dir="ltr">f′(x)</td>`;
+  dRow.forEach((v,i)=>{
+    if(editable && q && q.fillDeriv && q.fillDeriv.includes(i)){
+      h+=`<td style="position:relative;"><button class="cell-btn" id="dc_${i}" data-val="" onclick="openPalette('dc_${i}','deriv_zero')">?</button></td>`;
+    } else { h+=`<td class="c-given">${formatSignVal(v)}</td>`; }
+  });
+  h+=`</tr>`;
+
+  h+=`<tr><td class="row-lbl" dir="ltr">f(x)</td>`;
+  fRow.forEach((v,i)=>{
+    if(editable && q && q.fillFunc && q.fillFunc.includes(i)){
+      h+=`<td style="position:relative;"><button class="cell-btn" id="fc_${i}" data-val="" onclick="openPalette('fc_${i}','func')">?</button></td>`;
+    } else { h+=`<td class="c-given">${formatSignVal(v)}</td>`; }
+  });
+  h+=`</tr></tbody></table></div>`;
+  return h;
+}
+
+function formatSignVal(v){
+  if(v==='+') return `<span style="color:var(--green2);font-weight:700;font-size:1.1rem;">+</span>`;
+  if(v==='-'||v==='−') return `<span style="color:#fca5a5;font-weight:700;font-size:1.1rem;">−</span>`;
+  if(v==='0') return `<span style="color:var(--amber2);font-weight:700;">0</span>`;
+  if(v==='↗') return `<span style="color:var(--teal2);font-size:1.3rem;">↗</span>`;
+  if(v==='↘') return `<span style="color:#c084fc;font-size:1.3rem;">↘</span>`;
+  if(v==='MAX') return `<span style="color:var(--amber2);font-weight:900;font-size:.82rem;">MAX</span>`;
+  if(v==='MIN') return `<span style="color:var(--teal2);font-weight:900;font-size:.82rem;">MIN</span>`;
+  return v;
+}
+
+// ─── PALETTE ─────────────────────────────────────────────────
+const PAL_OPTS={
+  deriv:        [{val:'+',label:'+',cls:'c-pos'},{val:'−',label:'−',cls:'c-neg'}],
+  deriv_zero:   [{val:'+',label:'+',cls:'c-pos'},{val:'−',label:'−',cls:'c-neg'},{val:'0',label:'0',cls:'c-zero'}],
+  func_arrow:   [{val:'↗',label:'↗',cls:'c-up'},{val:'↘',label:'↘',cls:'c-dn'}],
+  func_extreme: [{val:'MAX',label:'MAX',cls:'c-max'},{val:'MIN',label:'MIN',cls:'c-min'}],
+  func:         [{val:'↗',label:'↗',cls:'c-up'},{val:'↘',label:'↘',cls:'c-dn'},{val:'MAX',label:'MAX',cls:'c-max'},{val:'MIN',label:'MIN',cls:'c-min'}],
+};
+
+let _palActiveCellId=null, _palActiveType=null;
+
+function openPalette(cellId, type){
+  _palActiveCellId=cellId;
+  _palActiveType=type;
+  const opts=PAL_OPTS[type]||PAL_OPTS.func;
+  const bar=document.getElementById('palToolbar');
+  const btns=document.getElementById('palBtns');
+  const lbl=document.getElementById('palLabel');
+  if(!bar||!btns) return;
+
+  // Determine row label
+  const isDerivCell=cellId.startsWith('dc_');
+  const rowName=isDerivCell?'f′(x)':'f(x)';
+  const colIdx=parseInt(cellId.split('_')[1]);
+  const q=QS[curQIdx];
+  const colLabel=q&&q.cols&&q.cols[colIdx]?q.cols[colIdx].label:'?';
+  lbl.innerHTML=`<strong>${rowName}</strong> בעמודה <strong dir="ltr">${colLabel}</strong> – בחרו:`;
+
+  btns.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button');
+    b.className='pkey';
+    b.innerHTML=formatSignVal(o.val)||o.label;
+    b.onclick=()=>{ setCellValue(cellId,o.val,o.cls); closePalToolbar(); };
+    btns.appendChild(b);
+  });
+
+  bar.classList.add('visible');
+  document.body.classList.add('pal-open');
+
+  // Highlight active cell
+  document.querySelectorAll('.cell-btn').forEach(b=>b.classList.remove('pal-active'));
+  const activeBtn=document.getElementById(cellId);
+  if(activeBtn) activeBtn.classList.add('pal-active');
+}
+
+function closePalToolbar(){
+  document.getElementById('palToolbar').classList.remove('visible');
+  document.body.classList.remove('pal-open');
+  document.querySelectorAll('.cell-btn').forEach(b=>b.classList.remove('pal-active'));
+  _palActiveCellId=null;
+}
+
+function setCellValue(cellId, val, cls){
+  const btn=document.getElementById(cellId);
+  if(!btn) return;
+  btn.dataset.val=val;
+  ['c-pos','c-neg','c-zero','c-up','c-dn','c-max','c-min','c-right','c-wrong'].forEach(c=>btn.classList.remove(c));
+  btn.classList.add(cls);
+  btn.innerHTML=formatSignVal(val);
+}
+
+// ─── CHECK V2 TABLE ──────────────────────────────────────────
+function checkTableV2(){
+  const q=QS[curQIdx];
+  if(!q) return;
+  const dRow=q.derivRow||[];
+  const fRow=q.funcRow||[];
+
+  let allFilled=true, allCorrect=true, hints=[];
+
+  (q.fillDeriv||[]).forEach(i=>{
+    const btn=document.getElementById('dc_'+i);
+    if(!btn) return;
+    const val=btn.dataset.val;
+    if(!val){allFilled=false;return;}
+    const ok=normalizeSign(val)===normalizeSign(dRow[i]);
+    btn.classList.remove('c-right','c-wrong'); btn.classList.add(ok?'c-right':'c-wrong');
+    if(!ok){ allCorrect=false; const c=q.cols&&q.cols[i]; hints.push(`"${c?c.label:'?'}": f′ = ${formatSignVal(dRow[i])}`); }
+  });
+  (q.fillFunc||[]).forEach(i=>{
+    const btn=document.getElementById('fc_'+i);
+    if(!btn) return;
+    const val=btn.dataset.val;
+    if(!val){allFilled=false;return;}
+    const ok=val===fRow[i];
+    btn.classList.remove('c-right','c-wrong'); btn.classList.add(ok?'c-right':'c-wrong');
+    if(!ok){ allCorrect=false; const c=q.cols&&q.cols[i]; hints.push(`"${c?c.label:'?'}": f = ${formatSignVal(fRow[i])}`); }
+  });
+
+  if(!allFilled){ showFB(false,'נא למלא את כל התאים לפני הבדיקה 😊','','',q.topic,true); return; }
+
+  totAns++;
+  if(allCorrect){
+    totOk++; score+=10;
+    document.getElementById('scoreNum').textContent=score;
+    document.getElementById('checkBtn').disabled=true;
+    if(!isExtra) qDone++;
+    showFB(true,'מעולה! הטבלה מלאה נכון. 🟢 תחום עלייה: f′ חיובי + חץ ↗ | 🔴 תחום ירידה: f′ שלילי + חץ ↘ | 🟡 נקודת קיצון: f′ = 0 + MAX/MIN','','',q.topic);
+    appendNextBtn();
+  } else {
+    showFB(false,'יש תאים שגויים. תיקון: '+hints.slice(0,3).join(' | '),'','',q.topic);
+  }
+}
+
+// ─── CHECK CLASSIC TABLE ─────────────────────────────────────
+function checkTableClassic(){
+  const q=QS[curQIdx];
+  if(!q) return;
+  const spec=q.tableSpec||{};
+  let allFilled=true, allCorrect=true;
+
+  (q.fillDeriv||[]).forEach(i=>{
+    const btn=document.getElementById('dc_'+i); if(!btn) return;
+    const val=btn.dataset.val; if(!val){allFilled=false;return;}
+    const ok=normalizeSign(val)===normalizeSign(spec.derivRow[i]);
+    btn.classList.remove('c-right','c-wrong'); btn.classList.add(ok?'c-right':'c-wrong');
+    if(!ok) allCorrect=false;
+  });
+  (q.fillFunc||[]).forEach(i=>{
+    const btn=document.getElementById('fc_'+i); if(!btn) return;
+    const val=btn.dataset.val; if(!val){allFilled=false;return;}
+    const ok=val===spec.funcRow[i];
+    btn.classList.remove('c-right','c-wrong'); btn.classList.add(ok?'c-right':'c-wrong');
+    if(!ok) allCorrect=false;
+  });
+
+  if(!allFilled){ showFB(false,'נא למלא את כל התאים 😊','','',q.topic,true); return; }
+  totAns++;
+  if(allCorrect){
+    totOk++; score+=10;
+    document.getElementById('scoreNum').textContent=score;
+    document.getElementById('checkBtn').disabled=true;
+    if(!isExtra) qDone++;
+    showFB(true,'הטבלה מלאה בצורה נכונה!','','',q.topic);
+    appendNextBtn();
+  } else {
+    showFB(false,`בדקו שוב: עלייה: '+' ו-↗. ירידה: '−' ו-↘. קיצון: '0' ו-MAX/MIN.`,'','',q.topic);
+  }
+}
+
+function normalizeSign(v){ return (v||'').replace('−','-'); }
+
+// ─── MC PICK ─────────────────────────────────────────────────
+function pickMC(sel,correct,exp,ansText,topic){
+  document.querySelectorAll('.obtn').forEach(b=>b.disabled=true);
+  document.getElementById('ob'+correct).classList.add('ok');
+  totAns++;
+  if(sel===correct){
+    document.getElementById('ob'+sel).classList.add('ok');
+    totOk++; score+=10;
+    document.getElementById('scoreNum').textContent=score;
+    if(!isExtra) qDone++;
+    showFB(true,exp,ansText,ansText,topic);
+    appendNextBtn();
+  } else {
+    document.getElementById('ob'+sel).classList.add('bad');
+    showFB(false,exp,ansText,ansText,topic);
+  }
+}
+
+// ─── FEEDBACK ────────────────────────────────────────────────
+function showFB(ok,exp,ans,ansText,topic,onlyMsg){
+  const fb=document.getElementById('fbArea');
+  if(ok){
+    const msgs=[
+      `פיצחתם את הרמז, ${NAME}! 🔍`,
+      `מעולה, ${NAME}! הסוד נחשף! ✨`,
+      `${NAME} – חקירה מושלמת! 🕵️`,
+      `ראיה חדשה התגלתה! כל הכבוד, ${NAME}! 🏆`
+    ];
+    fb.innerHTML=`<div class="fb fb-ok"><div class="fb-title">✅ ${msgs[Math.floor(Math.random()*msgs.length)]}</div><div>${exp}</div></div>`;
+  } else if(onlyMsg){
+    fb.innerHTML=`<div class="fb fb-bad"><div class="fb-title">⚠️ ${exp}</div></div>`;
+  } else {
+    const enc=[
+      `הרמז עדיין מסתתר, ${NAME}... `,
+      `הבלשים ${NAME} לא מוותרים! `,
+      `עוד חקירה, ${NAME}! `
+    ];
+    fb.innerHTML=`<div class="fb fb-bad">
+      <div class="fb-title">🔎 ${enc[Math.floor(Math.random()*enc.length)]}הסתכלו שוב 💪</div>
+      <div><strong style="color:var(--amber2)">${ansText}</strong></div>
+      <div style="margin-top:8px;">${exp}</div>
+      <button class="btn-s" style="margin-top:12px;" onclick="doExtra('${topic}')">🔄 רמז נוסף לתרגול</button>
+    </div>`;
+  }
+}
+
+// ─── NEXT BUTTON ─────────────────────────────────────────────
+function appendNextBtn(){
+  const fb=document.getElementById('fbArea');
+  if(!fb) return;
+  const d=document.createElement('div');
+  d.innerHTML=`<button class="btn-next" onclick="advance()">🕵️ המשך לרמז הבא ←</button>`;
+  fb.appendChild(d);
+  setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'nearest'}),120);
+}
+
+function doExtra(topic){
+  const pool=EXTRA[topic]||EXTRA.summary;
+  loadQ(null, pool[Math.floor(Math.random()*pool.length)]);
+}
+
+function advance(){
+  if(isExtra){isExtra=false; loadQ(curQIdx,null); return;}
+  markClueSolved(curQIdx-1);
+  curQIdx++;
+  if(qDone>=QS.length) showDone();
+  else loadQ(curQIdx,null);
+}
+
+function initFillTable(){}
+
+// ─── SUCCESS ─────────────────────────────────────────────────
+function showDone(){
+  showScreen('sc-done');
+  const pct=totAns>0?Math.round(totOk/totAns*100):0;
+  // Determine detective rank
+  let rank, rankEmoji;
+  if(pct>=90){rank='בלשים אגדיים 🌟';rankEmoji='🏆';}
+  else if(pct>=70){rank='בלשים מנוסים 🔍';rankEmoji='⭐';}
+  else if(pct>=50){rank='בלשים מתחילים 🕵️';rankEmoji='🎯';}
+  else{rank='חניכים בבית הספר לבלשים 📚';rankEmoji='💪';}
+
+  document.getElementById('sucTitle').textContent='התיק נפתר! '+rankEmoji;
+  document.getElementById('sucMsg').innerHTML=`
+    <strong style="color:var(--amber2);">${NAME}</strong>, סיימתם את החקירה!<br>
+    דרגה שהשגת: <strong style="color:var(--teal2);">${rank}</strong>
+  `;
+  document.getElementById('statsEl').innerHTML=`
+    <div class="sbox"><div class="snum">${qDone}</div><div class="slbl">רמזים נפתחו</div></div>
+    <div class="sbox"><div class="snum">${score}</div><div class="slbl">נקודות חקירה</div></div>
+    <div class="sbox"><div class="snum">${totOk}/${totAns}</div><div class="slbl">ראיות נכונות</div></div>
+    <div class="sbox"><div class="snum">${pct}%</div><div class="slbl">אחוז פיצוח</div></div>
+  `;
+  spawnStars();
+}
+
+function spawnStars(){
+  const c=document.getElementById('starsEl');
+  const cols=['#d97706','#fbbf24','#0d9488','#5eead4','#f59e0b','#fef3c7'];
+  for(let i=0;i<70;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    const sz=3+Math.random()*9;
+    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*20}%;background:${cols[Math.floor(Math.random()*cols.length)]};width:${sz}px;height:${sz}px;animation-delay:${Math.random()*2.5}s;animation-duration:${1.5+Math.random()*2}s;`;
+    c.appendChild(s);
+  }
+  setTimeout(()=>{c.innerHTML='';},6000);
+}
+
+function restartAll(){showScreen('sc-welcome');}
+
+// ═══════════════════════════ CANVAS ══════════════════════════
+function drawQCanvas(id,data){
+  const canvas=document.getElementById(id);
+  if(!canvas) return;
+  const w=canvas.width, h=canvas.height;
+  const ctx=canvas.getContext('2d');
+  const cx=w/2, cy=h/2;
+  const sx=w/7, sy=h/5;
+
+  ctx.fillStyle='#0d1117'; ctx.fillRect(0,0,w,h);
+
+  // Grid
+  ctx.strokeStyle='rgba(255,255,255,.04)'; ctx.lineWidth=1;
+  for(let i=-4;i<=4;i++){
+    ctx.beginPath(); ctx.moveTo(cx+i*sx,0); ctx.lineTo(cx+i*sx,h); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,cy+i*sy); ctx.lineTo(w,cy+i*sy); ctx.stroke();
+  }
+
+  // Axes
+  ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(w,cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx,0); ctx.lineTo(cx,h); ctx.stroke();
+
+  // Arrows
+  ctx.fillStyle='rgba(255,255,255,.35)';
+  ctx.beginPath(); ctx.moveTo(w-3,cy); ctx.lineTo(w-9,cy-4); ctx.lineTo(w-9,cy+4); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cx,3); ctx.lineTo(cx-4,9); ctx.lineTo(cx+4,9); ctx.fill();
+
+  // Axis labels
+  ctx.fillStyle='rgba(255,255,255,.4)'; ctx.font='12px Heebo'; ctx.textAlign='left';
+  ctx.fillText('x',w-11,cy-5); ctx.textAlign='center'; ctx.fillText('y',cx+8,12);
+
+  function plot(fn,color,lw){
+    ctx.strokeStyle=color; ctx.lineWidth=lw||2.5; ctx.beginPath();
+    let started=false;
+    for(let px=0;px<=w;px++){
+      const x=(px-cx)/sx, y=fn(x);
+      if(isFinite(y)&&Math.abs(y)<5){
+        const py=cy-y*sy;
+        if(!started){ctx.moveTo(px,py);started=true;}else{ctx.lineTo(px,py);}
+      } else started=false;
+    }
+    ctx.stroke();
+  }
+
+  function dot(x,y,color){
+    ctx.fillStyle=color; ctx.beginPath(); ctx.arc(cx+x*sx, cy-y*sy, 5, 0, Math.PI*2); ctx.fill();
+  }
+
+  function labelPt(x,y,txt,color){
+    ctx.fillStyle=color; ctx.font='bold 11px Heebo'; ctx.textAlign='center';
+    ctx.fillText(txt, cx+x*sx, cy-y*sy-10);
+  }
+
+  switch(data.type){
+    case 'wave_simple':
+      // Exact: min at x=-1 (val=-1.5), max at x=1 (val=1.5)
+      // Use cubic that has min at -1 and max at 1:
+      // f(x) = -0.5x³ + 1.5x  → f'(x) = -1.5x² + 1.5 = 0 at x=±1
+      // f(-1) = 0.5 - 1.5 = -1, f(1) = -0.5 + 1.5 = 1
+      // scale up by 1.5 for visibility
+      plot(x => 1.5*(-0.5*x*x*x + 1.5*x)/1, '#06b6d4');
+      // min at x=-1: y = 1.5*(-1) = -1.5... let's compute
+      { const fv = x => 1.5*(-0.5*x*x*x + 1.5*x);
+        dot(-1, fv(-1), '#ef4444');
+        labelPt(-1, fv(-1)-0.35, 'MIN','#ef4444');
+        dot(1, fv(1), '#f59e0b');
+        labelPt(1, fv(1)+0.25, 'MAX','#f59e0b');
+        // tick marks on x-axis for -1 and 1
+        ctx.strokeStyle='rgba(255,255,255,.5)'; ctx.lineWidth=1;
+        ctx.beginPath(); ctx.moveTo(cx+(-1)*sx, cy-4); ctx.lineTo(cx+(-1)*sx, cy+4); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx+(1)*sx, cy-4); ctx.lineTo(cx+(1)*sx, cy+4); ctx.stroke();
+        ctx.fillStyle='rgba(255,255,255,.6)'; ctx.font='bold 11px Heebo'; ctx.textAlign='center';
+        ctx.fillText('−1', cx+(-1)*sx, cy+16);
+        ctx.fillText('1', cx+(1)*sx, cy+16);
+      }
+      break;
+    case 'upward_p':
+      plot(x => x*x*0.6, '#7c3aed');
+      dot(0,0,'#f59e0b'); labelPt(0,-0.1,'MIN','#f59e0b');
+      break;
+    case 'downward_p':
+      plot(x => -x*x*0.6, '#ef4444');
+      dot(0,0,'#f59e0b'); labelPt(0,0.25,'MAX','#f59e0b');
+      break;
+    case 'wave2':
+      // min at -2, max at 3
+      plot(x => -0.12*(x+2)*(x-3)*(x+4), '#06b6d4');
+      dot(-2, -0.12*0*(-2-3)*(-2+4),'#f59e0b');
+      const v3=-0.12*(3+2)*(3-3)*(3+4); dot(3,v3,'#f59e0b');
+      labelPt(-2,0.35,'MIN','#06b6d4');
+      labelPt(3,0.35,'MAX','#f59e0b');
+      break;
+    case 'deriv_linear':
+      plot(x => x+1, '#10b981');
+      // shade
+      ctx.fillStyle='rgba(16,185,129,.08)';
+      ctx.beginPath(); ctx.moveTo(0,cy);
+      for(let px=0;px<=w;px++){
+        const x=(px-cx)/sx, y=x+1;
+        if(y>0) ctx.lineTo(px, cy-y*sy);
+      }
+      ctx.lineTo(w,cy); ctx.closePath(); ctx.fill();
+      dot(-1,0,'#f59e0b');
+      labelPt(-1,0.15,'f′=0','#f59e0b');
+      // labels
+      ctx.fillStyle='#10b981'; ctx.font='bold 11px Heebo';
+      ctx.fillText('f′(x)',cx+sx*2.2,cy-sy*1.3);
+      break;
+  }
+
+  // Tick marks
+  ctx.fillStyle='rgba(255,255,255,.3)'; ctx.font='10px Heebo'; ctx.textAlign='center';
+  [-3,-2,-1,1,2,3].forEach(v=>{
+    ctx.fillText(v, cx+v*sx, cy+14);
+    ctx.fillText(v, cx+6, cy-v*sy+3);
+  });
+}
+</script>
+</body>
+</html>
